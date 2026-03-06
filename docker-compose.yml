@@ -1,0 +1,20 @@
+# Docker Compose for uns-kpi — KPI Calculator & Reporter
+# Requires: docker network create fnkit-network
+# Requires: fnkit-postgres running
+# Requires: uns-state, uns-stoppage, uns-productivity, uns-input populating tables
+
+services:
+  uns-kpi:
+    build: .
+    container_name: uns-kpi
+    environment:
+      - FUNCTION_TARGET=uns-kpi
+      - DATABASE_URL=postgres://fnkit:fnkit@fnkit-postgres:5432/fnkit?sslmode=disable
+    networks:
+      - fnkit-network
+    restart: unless-stopped
+
+networks:
+  fnkit-network:
+    name: fnkit-network
+    external: true
